@@ -31,9 +31,12 @@ function load(frame,idx){frame.src=PLAYLIST[idx].ficheiro+extra}
 function next(){
   voltas=0;i=(i+1)%PLAYLIST.length;
   if(PLAYLIST.length===1){front.contentWindow.location.reload();return armGuard()}
-  load(back,i);
-  back.onload=()=>{back.classList.add('on');front.classList.remove('on');
-    const t=front;front=back;back=t;setTimeout(()=>{back.src='about:blank'},2000);armGuard()};
+  const nova=back,velha=front;
+  nova.onload=()=>{nova.onload=null;            // só reage UMA vez (antes reagia também ao "about:blank" e mostrava o ecrã vazio)
+    nova.classList.add('on');velha.classList.remove('on');
+    front=nova;back=velha;
+    setTimeout(()=>{velha.onload=null;velha.src='about:blank'},2000);armGuard()};
+  load(nova,i);
 }
 function armGuard(){clearTimeout(guard);guard=setTimeout(next,MAX_MIN*60000)}
 addEventListener('message',e=>{
