@@ -1,6 +1,6 @@
 /* Guarda a montra e as fotos no aparelho para funcionar sem internet */
-const CACHE='montra-v1';
-const BASE=['./','index.html','montra.html','montra-canetas.html'];
+const CACHE='montra-v2';
+const BASE=['./','index.html','montra.html','montra-canetas.html','index-lite.html','montra-lite.html','montra-canetas-lite.html'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)))});
 self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
 self.addEventListener('fetch',e=>{

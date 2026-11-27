@@ -9,3 +9,7 @@ Apresentação para a TV da montra (Fire TV + Fully Kiosk Browser).
 
 Preços = PVP do Sage. Para mudar um preço, editar o número na lista `SLIDES` do ficheiro respetivo.
 Endereço com ecrã na vertical: acrescentar `?v=1`.
+
+## Versão leve (aparelhos com pouca memória, ex. Mi TV Stick)
+- `index-lite.html` – leitor da versão leve
+- `montra-lite.html` / `montra-canetas-lite.html` – carregam só as fotos do ecrã atual e do seguinte, fotos mais pequenas, sem neve nem sombras

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lite · Montra Melodias do Mar</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d7b46a;--cream:#fff8ec;--wine1:#7a0f16;--wine2:#3d070b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;font-family:Montserrat,"Segoe UI",Roboto,Arial,sans-serif;cursor:none}
+#stage{position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;color:var(--cream);
+ background:linear-gradient(135deg,var(--wine1),var(--wine2))}
+.land #stage{width:1920px;height:1080px}.port #stage{width:1080px;height:1920px}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.8;
+ background-image:radial-gradient(#fff6 2px,transparent 3px),radial-gradient(#fff4 1.5px,transparent 2.5px);
+ background-size:120px 120px,70px 70px;animation:sn 18s linear infinite}
+@keyframes sn{to{background-position:0 1080px,40px 1080px}}
+.slide{position:absolute;inset:0 0 70px;opacity:0;transition:opacity 1.2s ease;display:grid;z-index:2}
+.slide.on{opacity:1}
+.land .slide{grid-template-columns:1.1fr 1fr}.port .slide{grid-template-rows:900px 1fr}
+.serif{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+
+/* foto em círculo */
+.photo{position:relative;width:820px;height:820px;align-self:center;justify-self:center;border-radius:50%;
+ background:#f0f0f0;border:14px solid var(--gold);box-shadow:none}
+.port .photo{width:780px;height:780px;margin-top:40px}
+.photo.w{background:#fff}
+.photo img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;opacity:0;transition:opacity 1.4s;border-radius:50%}
+.photo img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.photo .mono{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--wine1);font:900 90px/1 Montserrat,Arial}
+.photo.noimg .mono{display:flex}
+.badge{position:absolute;top:30px;left:-20px;z-index:3;padding:14px 30px;border-radius:40px;background:var(--gold);color:var(--wine2);font-weight:800;font-size:26px;letter-spacing:3px;text-transform:uppercase}
+
+.info{display:flex;flex-direction:column;justify-content:center;padding:60px 90px 60px 30px}
+.port .info{padding:20px 80px 40px}
+.brand{color:var(--gold);font-weight:800;letter-spacing:8px;text-transform:uppercase;font-size:26px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:104px;line-height:1.02;margin:16px 0 10px}
+h1 small{display:block;font-size:.5em;font-weight:600;margin-top:6px}
+.tag{font-size:36px;font-weight:600;line-height:1.25}
+.en{font-size:26px;font-style:italic;opacity:.65;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.chip{padding:12px 22px;border-radius:40px;font-size:24px;font-weight:600;background:#ffffff12;border:1px solid #d7b46a80}
+.tools{font-size:23px;line-height:1.6;opacity:.85;max-width:780px}
+.price{margin-top:34px;display:flex;align-items:baseline;gap:18px}
+.price b{font-size:112px;font-weight:900;line-height:1;color:var(--gold)}
+.price span{font-size:24px;opacity:.7}
+.port h1{font-size:96px}.port .tag{font-size:40px}.port .chip{font-size:28px}.port .tools{font-size:27px}
+
+/* listas (famílias) */
+.list{margin-top:26px;width:100%;max-width:860px}
+.row{display:flex;align-items:baseline;font-size:31px;line-height:1.75;border-bottom:1px dashed #d7b46a40}
+.row .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:20px}
+.row .p{font-weight:800;color:var(--gold);white-space:nowrap}
+.list.small .row{font-size:27px;line-height:1.65}
+.port .row{font-size:33px}
+
+/* ecrãs só texto */
+.txt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 140px}
+.txt .k1{font-size:32px;letter-spacing:12px;font-weight:800;text-transform:uppercase;color:var(--gold)}
+.txt .k2{font-family:"Playfair Display",Georgia,serif;font-size:140px;line-height:1;margin:18px 0}
+.port .txt .k2{font-size:116px}
+.txt .k3{font-size:40px;font-weight:600}
+.txt .k4{font-size:28px;font-style:italic;opacity:.7;margin-top:10px}
+.txt .list{max-width:1300px;columns:2;column-gap:90px;text-align:left;margin-top:44px}
+.port .txt{padding:60px 70px}.port .txt .list{columns:1}
+.txt .list .row{break-inside:avoid;font-size:40px;line-height:1.8}
+.flag{display:flex;width:240px;height:16px;border-radius:8px;overflow:hidden;margin:26px auto 0}
+.flag i{flex:2;background:#046a38}.flag i+i{flex:3;background:#da291c}
+
+.foot{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;font-size:22px;font-weight:600;background:#2a0508;color:var(--gold);z-index:5}
+.port .foot{justify-content:center}.port .foot span:last-child{display:none}
+.bar{position:absolute;left:0;bottom:70px;height:6px;width:0;background:var(--gold);z-index:5}
+.bar.go{animation:prog var(--dur) linear forwards}@keyframes prog{to{width:100%}}
+/* rodapé alterna entre baixo e cima (evita marcas no ecrã) */
+.foot,.bar{transition:opacity .8s ease}
+.fswap .foot,.fswap .bar{opacity:0}
+.ftop .foot{top:0;bottom:auto}
+.ftop .bar{top:70px;bottom:auto}
+.ftop .slide{inset:70px 0 0}
+/* história da marca */
+.year{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:230px;line-height:.9;color:var(--gold);margin:6px 0 0;text-shadow:0 10px 40px #0006}
+.story h1{font-size:76px;margin-top:6px}
+.facts{margin-top:26px}
+.f{display:flex;align-items:center;gap:22px;font-size:31px;line-height:1.3;margin:16px 0;opacity:0;transform:translateX(40px)}
+.slide.on .f{animation:fin .8s ease forwards}
+.slide.on .f:nth-child(2){animation-delay:1.6s}.slide.on .f:nth-child(3){animation-delay:3.2s}.slide.on .f:nth-child(4){animation-delay:4.8s}
+@keyframes fin{to{opacity:1;transform:none}}
+.f i{flex:0 0 58px;height:58px;border-radius:50%;background:var(--gold);color:var(--wine2);display:flex;align-items:center;justify-content:center;font:900 26px Montserrat,Arial;font-style:normal}
+/* animação abrir */
+.anim .photo img.on{animation:kb2 3.4s ease-out forwards}
+@keyframes kb2{from{transform:scale(.85) rotate(-6deg)}to{transform:scale(1.06) rotate(0)}}
+.anim .photo:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 40%,#fff8 50%,transparent 60%);background-size:250% 100%;animation:shine 2.4s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}
+.count{font:900 260px/1 Montserrat,Arial;color:var(--gold);margin-top:10px}
+.count+.tag{margin-top:-6px}
+.count{transition:font-size .8s ease,margin .8s ease}
+.anim.done .count{font-size:120px;margin-top:0}
+.anim .en{transition:opacity .5s}.anim.done .en{display:none}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:18px;max-width:820px}
+.ti{font-size:26px;line-height:1.35;opacity:0;transform:translateY(14px)}
+.ti:before{content:"✔ ";color:var(--gold);font-weight:800}
+.anim.done .ti{animation:tin .5s ease forwards}
+@keyframes tin{to{opacity:1;transform:none}}
+.anim .price{margin-top:22px}.anim .price b{font-size:90px}
+
+#ctl{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;display:none;gap:6px;background:#000c;padding:8px 10px;border-radius:12px;font:600 14px Arial;color:#fff;cursor:default}
+#ctl button{font:inherit;padding:7px 12px;border-radius:8px;border:0;background:#333;color:#fff;cursor:pointer}
+body.edit{cursor:default}body.edit #ctl{display:flex}
+</style>
+</head>
+<body class="land">
+<div id="ctl">Ecrã: <button onclick="setO('land')">Horizontal</button><button onclick="setO('port')">Vertical</button>
+ <button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><span id="cnt"></span> · tecla H esconde</div>
+<div id="stage"><div id="slides"></div><div class="bar" id="bar"></div>
+ <div class="foot"><span>MELODIAS DO MAR · C.C. E.Leclerc · Figueira da Foz</span><span>Ideias de prenda 🎁 Gift ideas · Ideas de regalo</span></div></div>
+<script>
+/* ======================================================================
+   DADOS DA MONTRA  —  preços = PVP do Sage (27/11/2026)
+   Para mudar um preço basta alterar o número aqui.
+   ====================================================================== */
+const V=id=>"https://imageengine.victorinox.com/transform/"+id+"?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A800%2Cheight%3A700&quality=85";
+const B=c=>"https://cdn.shopify.com/s/files/1/0641/7498/1282/files/"+c+".jpg?width=800";
+const O=p=>"https://cdn.opinel.com/media/cache/opinel_shop_product_large_thumbnail/"+p+".webp";
+const fmt = n => n.toFixed(2).replace('.',',')+' €';
+
+const IMG={
+ huntsWood:[V("047f68fe-2b25-44a1-8344-3c713f48e28e/SAK_1_3711_63"),V("38b949ea-7748-4045-8f58-0384e574ff7e/SAK_1-3711-63_S2"),V("482a558d-f40f-40ab-9b37-93bcabebebf8/SAK_1-3711-63_S3")],
+ rescue:[V("d53f0754-29a6-47f7-b31a-34b1632efcd3/SAK_0-8623-MWN_S1"),V("1fd23000-7acc-4d89-838d-4f4bcf68b2f1/SAK_0-8623-MWN_B1"),V("9fb1ef58-6b6b-420e-bdfb-521ad0b55550/SAK_0-8623-MWN_In-Scale_LS1")],
+ skipper:[V("85406cbb-8d84-4878-8229-ff7ad06f4f0a/SAK_0_8593_2W__S1"),V("33abe331-25c6-47b1-b89e-32e463196032/SAK_0_8593_2W__S2")],
+ ranger:[V("dd9f2fc3-56bb-43e9-984f-364256738bc4/SAK_0_9563_C__S1"),V("85f32115-0eda-48ae-9353-7f8ad42a6e3e/SAK_0_9563_C__B1"),V("5cff6c59-d76c-439b-af2d-e55856c848b9/SAK_0_9563_C__D1")],
+ deluxe:[V("a3a8e54f-5605-46b8-bcdf-5dbd33acf9b8/SAK_1_4723__S1"),V("d1a9fb8c-21cd-466a-b049-dfdedcaf0123/SAK_1-4723_S2")],
+ companion:[V("86d7229e-dd3b-4147-9666-02f97a956577/SAK_1-3909_S1"),V("895b06b5-37f9-4f0e-8f3f-5529e04b400f/SAK_1-3909-S2"),V("6c3d80e5-a375-4030-b383-d2e19b9691a6/SAK_1-3909-S3")],
+ spartanCamo:[V("eae6fd75-84a7-4e0d-acdd-4ec35fa0c79f/SAK_1_3603_94__S1"),V("25270555-68dc-4939-9733-bd8a9c5c0d1d/SAK_1_3603_94__S3")],
+ ny:[V("9714c4c1-156a-443d-81cb-4de70a56c460/SAK_0-6223-E223_S1"),V("3610a164-f4f7-4d50-8b4d-7c8193e3971c/SAK_0-6223-E223_S3")],
+ huntsman:[V("be27477a-5deb-4412-87dd-ba03f429520c/SAK_1-3713_S1"),V("0189da2a-3137-498b-ae19-ce40ab1b0e86/SAK_1-3713_B1")],
+ spartan:[V("3e41526b-7ced-4cc1-8fee-c8447ed9d818/SAK_1_3603_S1"),V("305d8264-dfeb-48f8-b875-49dd32875435/SAK_1_3603__S2"),V("a1c76c37-abb8-432d-9c09-09052a6c4e79/SAK_1_3603__S3")],
+ colors:[V("50fde2bf-2949-4c03-9e78-5054fd428a38/SAK_0-6223-51_S1"),V("1bf7fc41-8689-40d4-8230-8346b34c0432/SAK_0-6223-8_S1"),V("1dcc2259-be46-45ca-8639-f4d9ba481f7b/SAK_0-6223-3_S1")],
+ bantam:[V("6b0116fc-6598-467c-a5c0-37dcd931dcaf/SAK_0_2303__S1")],
+ forester:[V("5948c00d-3600-4a73-8d4c-a271048d9fb1/SAK_0_8363_3__S1")],
+ tomate:[V("ca5d0847-2769-4d4f-828f-8681d6ef77d4/CUT_6-7833-6_P1_MS")],
+ kihon:[B("01bp0038")], rockstub:[B("01bp0050")], savior:[B("01bo321")], poke:[B("01bo637")],
+ rusticus:[B("01bp0048"),B("01bp0040"),B("01bp0041"),B("01bp0042")],
+ bplus:[B("01bp0063"),B("01bp0056"),B("01bp0039"),B("01bp0026")],
+ magnum:[B("01mb364"),B("01ry294"),B("01lg318"),B("01ry217")],
+ opOliva:[O("6f/ff/dfc55789b338db71d46cf5f27309"),O("f5/2e/dd4dc7e8faf229f1ed5ece68050e")],
+ opCarb:[O("8a/25/a20ee469b51c896e0a339610824e"),O("fe/65/4f89b163cdc302abf504d622036f")],
+ opInox:[O("4b/c6/d014e1dbfc17572c1afabd3ea203"),O("0c/fe/d777a71c8a432a3b515b6df0bcd9")]
+};
+
+const SLIDES=[
+ {t:"intro"},
+ {t:"story",brand:"Victorinox · Ibach, Suíça",year:"1884",name:"Victorinox",img:"spartan",badge:"Swiss Made",en:"The original Swiss Army Knife",
+  facts:[["1","Fundada em 1884 por Karl Elsener, em Ibach, no coração da Suíça."],["2","Fornece o canivete do Exército Suíço desde 1891."],["3","O nome junta Victoria, a mãe do fundador, e “inox”."],["4","Ainda hoje feitos na Suíça, pela mesma família."]]},
+ {t:"prod",brand:"Victorinox · Edição Madeira",name:"Huntsman Wood",badge:"Novidade",img:"huntsWood",
+  tag:"Cabo em nogueira – cada peça é única.",en:"Walnut wood scales – every knife is unique",
+  chips:["13 funções","91 mm","96 g","Nogueira"],tools:"Lâminas grande e pequena · Tesoura · Serrote · Saca-rolhas · Abre-latas · Abre-garrafas · Chaves de fendas · Furador · Gancho",price:68.99},
+ {t:"fam",brand:"Victorinox · Classic SD",name:"Classic Colors",sub:"58 mm · 7 funções",img:"colors",badge:"Cores",
+  items:[["Cherry Blossom",30.40],["Dark Illusion",30.95],["Deep Ocean",30.40],["Falling Snow",30.95],["Summer Rain",30.70],["Sunny Side",30.70],["Edelweiss",32.70],["Classic Alox prata",42.40],["Classic Flores",21.80]]},
+ {t:"story",brand:"Böker · Solingen, Alemanha",year:"1869",name:"Böker",img:"kihon",w:1,badge:"Made in Germany",en:"The tree brand from Solingen",
+  facts:[["1","Fundada em 1869 em Solingen, a “cidade das lâminas” da Alemanha."],["2","O símbolo é uma árvore – o castanheiro junto à primeira oficina."],["3","Mais de 150 anos a fazer facas e canivetes."],["4","Böker Plus: desenhos modernos para o dia a dia."]]},
+ {t:"prod",brand:"Böker Plus · Germany",name:"Kihon",sub:"Dubai Chocolate",badge:"Edição especial",img:"kihon",w:1,
+  tag:"Inspirado no famoso chocolate do Dubai.",en:"Inspired by the famous Dubai chocolate",
+  chips:["Lâmina D2","Rolamentos","Cabo GFN","Clip de bolso"],tools:"Design de Lucas Burnley · Abertura suave com rolamentos de esferas · Clip reversível · Furo para fiel",price:66.60},
+ {t:"anim",brand:"Victorinox · 91 mm",name:"Spartan",img:"spartan",badge:"Abre-se assim",n:12,tag:"funções num só canivete",en:"12 tools in your pocket",price:32.95,
+  list:["Lâmina grande","Lâmina pequena","Saca-rolhas","Abre-latas","Abre-garrafas","Chave de fendas 3 mm","Chave de fendas 6 mm","Descarnador de fios","Furador / sovela","Pinça","Palito","Argola"]},
+ {t:"fam",brand:"Victorinox · 91 mm",name:"Família Spartan",sub:"O clássico de 12 funções",img:"spartan",badge:"Best-seller",
+  items:[["Spartan vermelho",32.95],["Spartan Sunny Side",32.99],["Spartan Scouts",35.70],["Spartan translúcido",37.50],["Spartan Camuflado",37.70]]},
+ {t:"anim",brand:"Victorinox · Segurança",name:"Rescue Tool",img:"rescue",badge:"Emergência",n:13,tag:"funções para emergências",en:"Seatbelt cutter · window breaker · glass saw",price:131.90,
+  list:["Lâmina serrilhada","Corta-cintos","Quebra-vidros","Serra para vidro","Abre-garrafas bloqueável","Chave de fendas 7 mm","Chave Phillips","Descarnador de fios","Furador","Pinça","Palito","Argola","Fiel"]},
+ {t:"band",k1:"Ideias de prenda",k2:"Até 20 €",k3:"Pequenos no preço, grandes na utilidade.",
+  items:[["Victorinox faca de tomate",7.30],["Opinel Inox nº3",11.20],["Opinel Carbono nº5",12.95],["Victorinox Escort",13.40],["Opinel nº6 Colorama",17.90],["Victorinox Rally",18.20]]},
+ {t:"anim",brand:"Victorinox · Mar",name:"Skipper",img:"skipper",badge:"Para velejadores",n:18,tag:"funções para quem anda no mar",en:"Built for sailors",price:107.60,
+  list:["Lâmina","Saca-rolhas","Abre-latas","Abre-garrafas","Chave de fendas 3 mm","Chave de fendas 7 mm","Chave Phillips","Furador","Alicate","Corta-fios","Descarnador de fios","Cravador de terminais","Abre-manilhas","Espicha de marinheiro","Pinça","Palito","Argola","Fiel"]},
+ {t:"fam",brand:"Böker Plus",name:"Rusticus",sub:"Lâmina inox · cabo em faia",img:"rusticus",w:1,
+  items:[["Rusticus",26.70],["Rusticus All Black",33.50],["Rusticus Medium",22.75],["Rusticus Medium All Black",26.75]]},
+ {t:"story",brand:"Opinel · Saboia, França",year:"1890",name:"Opinel",img:"opCarb",w:1,badge:"Made in France",en:"The French pocket knife since 1890",
+  facts:[["1","Criada em 1890 por Joseph Opinel, nos Alpes da Saboia."],["2","O símbolo é a “mão coroada”, das armas de Saint-Jean-de-Maurienne."],["3","Desde 1955 com o anel Virobloc, que trava a lâmina."],["4","O número indica o tamanho: do nº 2 ao nº 12."]]},
+ {t:"prod",brand:"Opinel · França",name:"Nº08 Oliveira",sub:"com bainha · caixa oferta",badge:"Prenda",img:"opOliva",w:1,
+  tag:"O veio da oliveira leva a faca de Saboia ao Mediterrâneo.",en:"Olive wood handle, leather sheath and gift box",
+  chips:["Lâmina inox 8,5 cm","Cabo em oliveira","Bainha","Caixa"],tools:"Lâmina em aço inoxidável · Anel de segurança Virobloc · Cabo envernizado em madeira de oliveira",price:53.70},
+ {t:"fam",brand:"Victorinox · leves e práticos",name:"Para o dia a dia",img:"bantam",list:"small",
+  items:[["Escort 58 mm",13.40],["Rally 58 mm",18.20],["Bantam vermelho",20.70],["Bantam preto",20.70],["Waiter vermelho",21.80],["Waiter azul",21.80],["Recruit",25.95],["Wenger 0.6423.91",37.90],["Nail Clip 580",44.95],["Signature Lite c/ luz",47.20],["Swiss Card Lite",49.95]]},
+ {t:"anim",brand:"Victorinox · 91 mm",name:"Companion",img:"companion",badge:"Completo",n:16,tag:"funções – até tem esferográfica",en:"Even a pen inside",price:55.80,
+  list:["Lâmina","Saca-rolhas","Abre-caixas","Chave de fendas 3 mm","Chave de fendas 6 mm","Abre-garrafas","Descarnador de fios","Furador","Tesoura","Gancho multiusos","Esferográfica","Lima de unhas","Limpa-unhas","Pinça","Palito","Argola"]},
+ {t:"fam",brand:"Böker Plus · EDC",name:"Canivetes de bolso",img:"bplus",w:1,
+  items:[["Atlas OD Green",44.20],["Advance All Black Pro",39.90],["Advance Desert Pro",40.20],["Advance Checkering Dark Bronze",39.95],["Barjan",39.90],["Barjan Desert",40.20],["Fire Ant Black",44.99]]},
+ {t:"fam",brand:"Opinel · desde 1890",name:"Opinel Carbono",sub:"Aço carbono · cabo em faia",img:"opCarb",w:1,
+  items:[["Nº04",11.50],["Nº05",12.95],["Nº06",14.95],["Nº07",15.50],["Nº09",17.99],["Nº08 Carbono",40.50]]},
+ {t:"anim",brand:"Victorinox · Grip",name:"Ranger 55",sub:"Grip",img:"ranger",badge:"Outdoor",n:12,tag:"funções com cabo antiderrapante",en:"Big, tough, non-slip grip",price:95.50,
+  list:["Lâmina grande","Serrote","Saca-rolhas","Abre-latas","Chave de fendas 3 mm","Abre-garrafas","Chave de fendas 6 mm","Descarnador de fios","Furador","Pinça","Palito","Argola"]},
+ {t:"fam",brand:"Victorinox · Swiss Classic",name:"Facas de tomate",sub:"6 cores · lâmina serrilhada 11 cm",img:"tomate",badge:"7,30 € cada",
+  items:[["Amarelo · Azul · Laranja",7.30],["Vermelho · Roxo · Verde",7.30],["Faca de enxertar 100 mm",30.30]]},
+ {t:"band",k1:"Ideias de prenda",k2:"20 a 40 €",k3:"Clássicos que duram uma vida.",
+  items:[["Victorinox Bantam",20.70],["Böker Rusticus",26.70],["Victorinox Classic SD Colors",30.40],["Victorinox Spartan",32.95],["Victorinox Spartan Camuflado",37.70],["Böker Barjan",39.90]]},
+ {t:"prod",brand:"Victorinox · Live to Explore",name:"Classic SD",sub:"New York Style",badge:"Edição cidades",img:"ny",
+  tag:"Nova Iorque no bolso – 7 funções em 58 mm.",en:"New York in your pocket",
+  chips:["7 funções","58 mm","Porta-chaves","Edição especial"],tools:"Lâmina · Tesoura · Lima de unhas · Chave de fendas · Pinça · Palito · Argola",price:53.95},
+ {t:"fam",brand:"Böker Magnum",name:"Coleção Magnum",img:"magnum",w:1,
+  items:[["Medic Orange",46.85],["Rainbow Mermaid",46.95],["Red Pupil",42.95],["Mortem",39.90],["Chainsaw Attendant",39.70]]},
+ {t:"fam",brand:"Opinel · inox",name:"Opinel Inox",sub:"Não enferruja · cabo em madeira",img:"opInox",w:1,list:"small",
+  items:[["Nº03",11.20],["Nº04 porta-chaves",11.99],["Nº05",12.95],["Nº07",15.50],["Nº08 com cordão",20.20],["Nº06 Nogueira",22.20],["Nº10",22.90],["Nº08 Cão",25.60],["Nº12",27.90],["Nº08 Laminated Birch",41.10]]},
+ {t:"anim",brand:"Victorinox · 91 mm",name:"Deluxe Tinker",img:"deluxe",badge:"Com alicate",n:17,tag:"funções – a caixa de ferramentas de bolso",en:"The pocket toolbox",price:71.30,
+  list:["Lâmina grande","Lâmina pequena","Abre-latas","Chave de fendas 3 mm","Chave de fendas 6 mm","Abre-garrafas","Descarnador de fios","Furador","Tesoura","Chave Phillips","Gancho multiusos","Alicate","Corta-fios","Cravador de terminais","Pinça","Palito","Argola"]},
+ {t:"fam",brand:"Victorinox · 91 mm",name:"Canivetes médios",img:"huntsman",list:"small",
+  items:[["Tinker vermelho",32.70],["Camper",42.30],["Climber preto",47.20],["Cigar 36",50.80],["Huntsman",54.50],["Mountaineer",56.80],["Mini Champ",56.90],["Compact",56.95],["Huntsman Camuflado",59.30],["Angler",61.95]]},
+ {t:"prod",brand:"Böker Plus · Germany",name:"Rockstub",sub:"Black 2.0",badge:"EDC",img:"rockstub",w:1,
+  tag:"Alumínio preto, rolamentos e bloqueio crossbar.",en:"Black aluminium, ball bearings, crossbar lock",
+  chips:["Aço 14C28N","Rolamentos","Alumínio","Crossbar lock"],tools:"Abertura suave com rolamentos · Bloqueio crossbar · Furo para fiel · Clip de bolso",price:66.90},
+ {t:"portugal",k1:"Lembranças de",k2:"Portugal",k3:"Leve Portugal no bolso.",k4:"Take Portugal home · Llévate Portugal",
+  items:[["Victorinox Spartan Portugal 3D",37.50],["Victorinox Classic SD Portugal",34.30]]},
+ {t:"prod",brand:"Victorinox · 91 mm",name:"Spartan",sub:"Camuflado",badge:"Novidade",img:"spartanCamo",
+  tag:"O Spartan de sempre, em versão camuflada.",en:"The classic Spartan in camouflage",
+  chips:["12 funções","91 mm","59 g","Camuflado"],tools:"Lâminas grande e pequena · Saca-rolhas · Abre-latas · Abre-garrafas · Chaves de fendas · Descarnador · Furador · Pinça · Palito",price:37.70},
+ {t:"fam",brand:"Opinel · cor",name:"Opinel coloridos",img:"opInox",w:1,
+  items:[["Nº04 Color porta-chaves",11.50],["Nº06 Colorama",17.90],["Nº06 Barouder colorida",17.90],["Nº07 colorida com cordão",18.80],["Nº08 Outdoor",37.60]]},
+ {t:"band",k1:"Ideias de prenda",k2:"40 a 70 €",k3:"Para quem merece o melhor.",
+  items:[["Victorinox Classic Alox",42.40],["Böker Plus Atlas",44.20],["Victorinox Classic NY Style",53.95],["Victorinox Huntsman",54.50],["Victorinox Companion",55.80],["Böker Kihon Dubai Chocolate",66.60]]},
+ {t:"prod",brand:"Böker Plus · Rescue",name:"Savior 2",badge:"Emergência",img:"savior",w:1,
+  tag:"Quebra-vidros substituível e corta-cintos integrado.",en:"Replaceable glass breaker & built-in belt cutter",
+  chips:["Lâmina serrilhada","Flipper","Quebra-vidros","Corta-cintos"],tools:"Cabo em fibra de vidro com borracha antiderrapante · Abertura com uma mão",price:66.50},
+ {t:"fam",brand:"Victorinox · 111 mm",name:"Os grandes",img:"forester",list:"small",
+  items:[["Picknicker",54.95],["Forester preto",66.80],["Trailmaster Camuflado",68.95],["Soldier's Knife",71.40],["Pioneer X Alox Ed. Limitada",91.40],["Ranger 55 Grip",95.50],["Skipper",107.60],["Rescue Tool",131.90]]},
+ {t:"prod",brand:"Böker Plus · Germany",name:"Poke",badge:"EDC",img:"poke",w:1,
+  tag:"Lâmina D2 e cabo G10 com liners dourados.",en:"D2 blade, G10 scales, golden liners",
+  chips:["Aço D2","Cabo G10","Liner lock","Clip"],tools:"Pinos de abertura dos dois lados · Liners em aço dourado · Clip tip-up",price:60.30},
+ {t:"navalhas",k1:"Tradição",k2:"Navalhas",k3:"Navalhas tradicionais",
+  items:[["Navalha 8 cm Lobo/Perdiz",12.30],["Navalha Osso Pesca 6,7 cm",14.20],["Navalha Osso 6,5 cm",15.60],["Navalha Temática",19.99]]},
+ {t:"anim",brand:"Victorinox · 91 mm",name:"Huntsman",img:"huntsman",badge:"Clássico",n:15,tag:"funções – com tesoura e serrote",en:"The outdoor favourite",price:54.50,
+  list:["Lâmina grande","Lâmina pequena","Saca-rolhas","Abre-latas","Chave de fendas 3 mm","Abre-garrafas","Chave de fendas 6 mm","Descarnador de fios","Furador","Tesoura","Serrote","Gancho multiusos","Pinça","Palito","Argola"]},
+ {t:"band",k1:"Ideias de prenda",k2:"Mais de 70 €",k3:"Peças de coleção.",
+  items:[["Victorinox Deluxe Tinker",71.30],["Victorinox Soldier's Knife",71.40],["Victorinox Pioneer X Alox Ed. Lim.",91.40],["Victorinox Ranger 55 Grip",95.50],["Victorinox Skipper",107.60],["Victorinox Rescue Tool",131.90]]}
+];
+
+/* ====================================================================== */
+const DUR={story:15000,anim:15000,prod:9000,fam:12000,band:11000,intro:7000,portugal:9000,navalhas:9000};
+const L=it=>it.map(([n,p])=>`<div class="row"><span class="n">${n}</span><span class="p">${fmt(p)}</span></div>`).join("");
+function photo(s){const im=IMG[s.img]||[];return `<div class="photo ${s.w?'w':''}">${s.badge?`<div class="badge">${s.badge}</div>`:""}<div class="mono">${(s.brand||'').split(' ')[0]}</div>${im.map((u,i)=>`<img data-src="${u}" alt="" class="${i?'':'on'}" onerror="this.remove();chk(this)">`).join("")}</div>`}
+function chk(){document.querySelectorAll('.photo').forEach(p=>{if(!p.querySelector('img'))p.classList.add('noimg')})}
+function html(s){
+ if(s.t==="intro")return `<div class="slide txt"><div class="k1">Victorinox · Böker · Opinel</div><div class="k2">Canivetes</div><div class="k3">A prenda que dura uma vida.</div><div class="k4">The gift that lasts a lifetime · El regalo para toda la vida</div></div>`;
+ if(s.t==="band"||s.t==="navalhas")return `<div class="slide txt"><div class="k1">${s.k1}</div><div class="k2">${s.k2}</div><div class="k3">${s.k3}</div><div class="list">${L(s.items)}</div></div>`;
+ if(s.t==="portugal")return `<div class="slide txt"><div class="k1">${s.k1}</div><div class="k2">${s.k2}</div><div class="flag"><i></i><i></i></div><div class="k3" style="margin-top:30px">${s.k3}</div><div class="k4">${s.k4}</div><div class="list" style="columns:1;max-width:900px">${L(s.items)}</div></div>`;
+ const head=`<div class="brand">${s.brand}</div><h1>${s.name}${s.sub?`<small>${s.sub}</small>`:""}</h1>`;
+ if(s.t==="story")return `<div class="slide story">${photo(s)}<div class="info"><div class="brand">${s.brand}</div><div class="year">${s.year}</div><h1>${s.name}</h1><div class="en">${s.en||""}</div><div class="facts">${s.facts.map(([i,t])=>`<div class="f"><i>${i}</i><span>${t}</span></div>`).join("")}</div></div></div>`;
+ if(s.t==="anim")return `<div class="slide anim">${photo(s)}<div class="info">${head}<div class="count" data-to="${s.n}">0</div><div class="tag">${s.tag}</div><div class="en">${s.en}</div><div class="tl">${(s.list||[]).map((t,i)=>`<div class="ti" style="animation-delay:${i*0.35}s">${t}</div>`).join("")}</div>${s.price?`<div class="price"><b>${fmt(s.price)}</b><span>PVP · IVA incluído</span></div>`:""}</div></div>`;
+ if(s.t==="fam")return `<div class="slide">${photo(s)}<div class="info">${head}<div class="list ${s.list||''}">${L(s.items)}</div><div class="en" style="margin-top:22px">PVP · IVA incluído</div></div></div>`;
+ return `<div class="slide">${photo(s)}<div class="info">${head}<div class="tag">${s.tag}</div><div class="en">${s.en}</div>
+  <div class="chips">${s.chips.map(c=>`<div class="chip">${c}</div>`).join("")}</div><div class="tools">${s.tools}</div>
+  <div class="price"><b>${fmt(s.price)}</b><span>PVP · IVA incluído</span></div></div></div>`;
+}
+document.getElementById('slides').innerHTML=SLIDES.map(html).join("");
+const S=[...document.querySelectorAll('.slide')];let cur=0,imgT,nextT;
+const bar=document.getElementById('bar');
+function lazy(c){S.forEach((sl,j)=>{const near=j===c||j===(c+1)%S.length;sl.querySelectorAll('.photo img').forEach(i=>{if(near){if(!i.getAttribute('src'))i.src=i.dataset.src}else if(i.getAttribute('src'))i.removeAttribute('src')})})}
+function show(n){const _p=cur;lazy((n+S.length)%S.length);S[cur].classList.remove('on');cur=(n+S.length)%S.length;S[cur].classList.add('on');
+ if(_p===S.length-1&&cur===0&&window.parent!==window)parent.postMessage('montra-fim','*');
+ const d=DUR[SLIDES[cur].t]||9000;bar.style.setProperty('--dur',d+'ms');bar.classList.remove('go');void bar.offsetWidth;bar.classList.add('go');
+ clearInterval(imgT);const im=[...S[cur].querySelectorAll('.photo img')];let k=0;im.forEach((x,i)=>x.classList.toggle('on',i===0));
+ const step=SLIDES[cur].t==='anim'?3400:d/im.length;if(im.length>1)imgT=setInterval(()=>{im[k].classList.remove('on');k=(k+1)%im.length;void im[k].offsetWidth;im[k].classList.add('on')},step);
+ S[cur].classList.remove('done');const c=S[cur].querySelector('.count');if(c){const to=+c.dataset.to;let v=0;c.textContent=0;const sl=S[cur];const ci=setInterval(()=>{v++;c.textContent=v;if(v>=to){clearInterval(ci);setTimeout(()=>sl.classList.add('done'),700)}},300)}
+ document.getElementById('cnt').textContent=(cur+1)+'/'+S.length;
+ clearTimeout(nextT);nextT=setTimeout(()=>show(cur+1),d);}
+function go(d){show(cur+d)}
+function fit(){const st=document.getElementById('stage');const s=Math.min(innerWidth/st.offsetWidth,innerHeight/st.offsetHeight);st.style.transform=`translate(-50%,-50%) scale(${s})`}
+function setO(o){document.body.classList.remove('land','port');document.body.classList.add(o);try{localStorage.setItem('o',o)}catch(e){}fit()}
+try{const o=localStorage.getItem('o');if(o)setO(o);if(new URLSearchParams(location.search).get('v')==='1')setO('port')}catch(e){}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('edit');if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+addEventListener('click',()=>document.body.classList.toggle('edit'));
+fit();show(0);
+/* troca a posição do rodapé de X em X minutos (?ft=minutos para testar) */
+let FOOT_MIN=10;try{const f=parseFloat(new URLSearchParams(location.search).get('ft'));if(f>0)FOOT_MIN=f}catch(e){}
+setInterval(()=>{const b=document.body;b.classList.add('fswap');
+ setTimeout(()=>{b.classList.toggle('ftop');setTimeout(()=>b.classList.remove('fswap'),100)},800)},FOOT_MIN*60000);
+/* recarrega a página 1x por dia às 6h para apanhar preços novos */
+setInterval(()=>{const d=new Date();if(d.getHours()===6&&d.getMinutes()===0)location.reload()},60000);
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lite · Montra Canetas</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d7b46a;--cream:#fff8ec;--wine1:#7a0f16;--wine2:#3d070b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;font-family:Montserrat,"Segoe UI",Roboto,Arial,sans-serif;cursor:none}
+#stage{position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;color:var(--cream);
+ background:linear-gradient(135deg,var(--wine1),var(--wine2))}
+.land #stage{width:1920px;height:1080px}.port #stage{width:1080px;height:1920px}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.8;
+ background-image:radial-gradient(#fff6 2px,transparent 3px),radial-gradient(#fff4 1.5px,transparent 2.5px);
+ background-size:120px 120px,70px 70px;animation:sn 18s linear infinite}
+@keyframes sn{to{background-position:0 1080px,40px 1080px}}
+.slide{position:absolute;inset:0 0 70px;opacity:0;transition:opacity 1.2s ease;display:grid;z-index:2}
+.slide.on{opacity:1}
+.land .slide{grid-template-columns:1.1fr 1fr}.port .slide{grid-template-rows:900px 1fr}
+.serif{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+
+/* foto em círculo */
+.photo{position:relative;width:820px;height:820px;align-self:center;justify-self:center;border-radius:50%;
+ background:#f0f0f0;border:14px solid var(--gold);box-shadow:none}
+.port .photo{width:780px;height:780px;margin-top:40px}
+.photo.w{background:#fff}
+.photo.w img{inset:6%;width:88%;height:88%}
+.photo img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;opacity:0;transition:opacity 1.4s;border-radius:50%}
+.photo img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.photo .mono{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--wine1);font:900 90px/1 Montserrat,Arial}
+.photo.noimg .mono{display:flex}
+.badge{position:absolute;top:30px;left:-20px;z-index:3;padding:14px 30px;border-radius:40px;background:var(--gold);color:var(--wine2);font-weight:800;font-size:26px;letter-spacing:3px;text-transform:uppercase}
+
+.info{display:flex;flex-direction:column;justify-content:center;padding:60px 90px 60px 30px}
+.port .info{padding:20px 80px 40px}
+.brand{color:var(--gold);font-weight:800;letter-spacing:8px;text-transform:uppercase;font-size:26px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:104px;line-height:1.02;margin:16px 0 10px}
+h1 small{display:block;font-size:.5em;font-weight:600;margin-top:6px}
+.tag{font-size:36px;font-weight:600;line-height:1.25}
+.en{font-size:26px;font-style:italic;opacity:.65;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.chip{padding:12px 22px;border-radius:40px;font-size:24px;font-weight:600;background:#ffffff12;border:1px solid #d7b46a80}
+.tools{font-size:23px;line-height:1.6;opacity:.85;max-width:780px}
+.price{margin-top:34px;display:flex;align-items:baseline;gap:18px}
+.price b{font-size:112px;font-weight:900;line-height:1;color:var(--gold)}
+.price span{font-size:24px;opacity:.7}
+.port h1{font-size:96px}.port .tag{font-size:40px}.port .chip{font-size:28px}.port .tools{font-size:27px}
+
+/* listas (famílias) */
+.list{margin-top:26px;width:100%;max-width:860px}
+.row{display:flex;align-items:baseline;font-size:31px;line-height:1.75;border-bottom:1px dashed #d7b46a40}
+.row .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:20px}
+.row .p{font-weight:800;color:var(--gold);white-space:nowrap}
+.list.small .row{font-size:27px;line-height:1.65}
+.port .row{font-size:33px}
+
+/* ecrãs só texto */
+.txt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 140px}
+.txt .k1{font-size:32px;letter-spacing:12px;font-weight:800;text-transform:uppercase;color:var(--gold)}
+.txt .k2{font-family:"Playfair Display",Georgia,serif;font-size:140px;line-height:1;margin:18px 0}
+.port .txt .k2{font-size:116px}
+.txt .k3{font-size:40px;font-weight:600}
+.txt .k4{font-size:28px;font-style:italic;opacity:.7;margin-top:10px}
+.txt .list{max-width:1300px;columns:2;column-gap:90px;text-align:left;margin-top:44px}
+.port .txt{padding:60px 70px}.port .txt .list{columns:1}
+.txt .list .row{break-inside:avoid;font-size:40px;line-height:1.8}
+.flag{display:flex;width:240px;height:16px;border-radius:8px;overflow:hidden;margin:26px auto 0}
+.flag i{flex:2;background:#046a38}.flag i+i{flex:3;background:#da291c}
+
+.foot{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;font-size:22px;font-weight:600;background:#2a0508;color:var(--gold);z-index:5}
+.port .foot{justify-content:center}.port .foot span:last-child{display:none}
+.bar{position:absolute;left:0;bottom:70px;height:6px;width:0;background:var(--gold);z-index:5}
+.bar.go{animation:prog var(--dur) linear forwards}@keyframes prog{to{width:100%}}
+/* rodapé alterna entre baixo e cima (evita marcas no ecrã) */
+.foot,.bar{transition:opacity .8s ease}
+.fswap .foot,.fswap .bar{opacity:0}
+.ftop .foot{top:0;bottom:auto}
+.ftop .bar{top:70px;bottom:auto}
+.ftop .slide{inset:70px 0 0}
+/* história da marca */
+.year{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:230px;line-height:.9;color:var(--gold);margin:6px 0 0;text-shadow:0 10px 40px #0006}
+.story h1{font-size:76px;margin-top:6px}
+.facts{margin-top:26px}
+.f{display:flex;align-items:center;gap:22px;font-size:31px;line-height:1.3;margin:16px 0;opacity:0;transform:translateX(40px)}
+.slide.on .f{animation:fin .8s ease forwards}
+.slide.on .f:nth-child(2){animation-delay:1.6s}.slide.on .f:nth-child(3){animation-delay:3.2s}.slide.on .f:nth-child(4){animation-delay:4.8s}
+@keyframes fin{to{opacity:1;transform:none}}
+.f i{flex:0 0 58px;height:58px;border-radius:50%;background:var(--gold);color:var(--wine2);display:flex;align-items:center;justify-content:center;font:900 26px Montserrat,Arial;font-style:normal}
+/* animação abrir */
+.anim .photo img.on{animation:kb2 3.4s ease-out forwards}
+@keyframes kb2{from{transform:scale(.85) rotate(-6deg)}to{transform:scale(1.06) rotate(0)}}
+.anim .photo:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 40%,#fff8 50%,transparent 60%);background-size:250% 100%;animation:shine 2.4s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}
+.count{font:900 260px/1 Montserrat,Arial;color:var(--gold);margin-top:10px}
+.count+.tag{margin-top:-6px}
+.count{transition:font-size .8s ease,margin .8s ease}
+.anim.done .count{font-size:120px;margin-top:0}
+.anim .en{transition:opacity .5s}.anim.done .en{display:none}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:18px;max-width:820px}
+.ti{font-size:26px;line-height:1.35;opacity:0;transform:translateY(14px)}
+.ti:before{content:"✔ ";color:var(--gold);font-weight:800}
+.anim.done .ti{animation:tin .5s ease forwards}
+@keyframes tin{to{opacity:1;transform:none}}
+.anim .price{margin-top:22px}.anim .price b{font-size:90px}
+
+#ctl{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;display:none;gap:6px;background:#000c;padding:8px 10px;border-radius:12px;font:600 14px Arial;color:#fff;cursor:default}
+#ctl button{font:inherit;padding:7px 12px;border-radius:8px;border:0;background:#333;color:#fff;cursor:pointer}
+body.edit{cursor:default}body.edit #ctl{display:flex}
+</style>
+</head>
+<body class="land">
+<div id="ctl">Ecrã: <button onclick="setO('land')">Horizontal</button><button onclick="setO('port')">Vertical</button>
+ <button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><span id="cnt"></span> · tecla H esconde</div>
+<div id="stage"><div id="slides"></div><div class="bar" id="bar"></div>
+ <div class="foot"><span>MELODIAS DO MAR · C.C. E.Leclerc · Figueira da Foz</span><span>Ideias de prenda 🎁 Gift ideas · Ideas de regalo</span></div></div>
+<script>
+/* ======================================================================
+   DADOS DA MONTRA DE CANETAS  —  preços = PVP do Sage (27/11/2026)
+   Para mudar um preço basta alterar o número aqui.
+   ====================================================================== */
+const V=id=>"https://imageengine.victorinox.com/transform/"+id+"?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A800%2Cheight%3A700&quality=85";
+const B=c=>"https://cdn.shopify.com/s/files/1/0641/7498/1282/files/"+c+".jpg?width=800";
+const O=p=>"https://cdn.opinel.com/media/cache/opinel_shop_product_large_thumbnail/"+p+".webp";
+const fmt = n => n.toFixed(2).replace('.',',')+' €';
+
+const SH=f=>"https://cdn.shopify.com/s/files/1/0657/7923/7091/"+f+"?width=800";
+const SC=f=>"https://sheaffer.com/cdn/shop/"+f+"?width=800";
+const PK=c=>"https://s7d1.scene7.com/is/image/NewellBrands/"+c+"?wid=800";
+const IMG={
+ jotterXL:[PK("2122754_jtr_imggb_20")],
+ jotter:[PK("2075999_jttr_imgps_20_v1"),PK("1953170_jttr_imgps_20_v2")],
+ parker:[PK("2213843_im_imgps_20"),PK("2122754_jtr_imggb_20"),PK("2075999_jttr_imgps_20_v1")],
+ sentinel:[SH("files/E233051_1.jpg"),SH("files/E233351_1.jpg"),SH("files/E233551_1.jpg"),SH("files/E233451_1.jpg")],
+ vfm9422:[SC("products/E2942251.jpg"),SC("products/E2942251_1.jpg")],
+ vfm:[SC("files/E2940951_1_0faa822b-ba98-45ec-82ca-2f78b10c2182.jpg"),SC("files/E2942651_1.jpg"),SC("products/E2942251.jpg")],
+ s100:[SH("products/E1930651.jpg")],
+ legacy:[]
+};
+
+const SLIDES=[
+ {t:"intro"},
+ {t:"story",brand:"Sheaffer · Iowa, EUA",year:"1913",name:"Sheaffer",img:"sentinel",w:1,badge:"Desde 1913",en:"American pens since 1913",
+  facts:[["1","Fundada em 1913 por Walter A. Sheaffer, em Fort Madison, Iowa."],["2","Inventou a caneta de aparo com enchimento por alavanca."],["3","O famoso “ponto branco” – a marca de qualidade desde 1924."],["4","Mais de um século de canetas para assinar momentos importantes."]]},
+ {t:"prod",brand:"Sheaffer · Peça de coleção",name:"Legacy",sub:"Coppertone",badge:"Exclusivo",img:"legacy",
+  tag:"Uma caneta para uma vida inteira.",en:"A pen for a lifetime",
+  chips:["Sheaffer Legacy","Acabamento cobre","Detalhes dourados","Exemplar único"],tools:"Uma peça de coleção da Sheaffer, marca americana fundada em 1913. Apenas 1 exemplar na loja.",price:355.00},
+ {t:"story",brand:"Parker · EUA",year:"1888",name:"Parker",img:"jotterXL",w:1,badge:"Desde 1888",en:"Writing history since 1888",
+  facts:[["1","Fundada em 1888 por George S. Parker, nos Estados Unidos."],["2","O clip em forma de seta é a imagem de marca desde 1933."],["3","O Jotter nasceu em 1954 e continua a ser um ícone."],["4","Tinta Quink e Quinkflow: escrita suave e fiável."]]},
+ {t:"prod",brand:"Parker · Jotter",name:"Jotter XL",sub:"Monochrome Gold",badge:"Edição especial",img:"jotterXL",w:1,
+  tag:"O Jotter em tamanho XL, todo dourado.",en:"The iconic Jotter, bigger and all gold",
+  chips:["7% maior","Clique","Tinta Quinkflow","Caixa oferta"],tools:"Corpo e tampa em dourado mate · Clip em seta brilhante · Escrita suave com tinta Quinkflow",price:37.99},
+ {t:"fam",brand:"Sheaffer · Sentinel",name:"Sentinel",sub:"Corpo em metal · mecanismo de clique",img:"sentinel",w:1,
+  items:[["Sentinel mate",17.90],["Sentinel aço",19.30],["Sentinel 335 preto brilhante",25.70],["Sentinel mate",25.80],["Sentinel preto",25.80],["Sentinel aço e dourado",25.80],["Sentinel Metallics (3 cores)",35.80]]},
+ {t:"prod",brand:"Parker · desde 1954",name:"Jotter",badge:"O clássico",img:"jotter",w:1,
+  tag:"A esferográfica mais famosa da Parker.",en:"Parker's most iconic ballpoint since 1954",
+  chips:["Clique","Tinta Quinkflow","Recarregável","Leve"],tools:"O clique inconfundível do Jotter · Recargas Parker à venda na loja",price:12.80},
+ {t:"prod",brand:"Sheaffer · VFM",name:"VFM",sub:"Cromado e dourado",badge:"Elegante",img:"vfm9422",w:1,
+  tag:"Linhas modernas, cromado polido com detalhes dourados.",en:"Modern lines, polished chrome with gold trims",
+  chips:["Cromado polido","Detalhes dourados","Clique","Caixa oferta"],tools:"Mecanismo de clique · Recarga média de tinta preta · Garantia Sheaffer",price:35.70},
+ {t:"band",k1:"Ideias de prenda",k2:"Até 30 €",k3:"Escrever bem não precisa de ser caro.",
+  items:[["Parker Jotter",12.80],["Sheaffer Sentinel mate",17.90],["Sheaffer Sentinel aço",19.30],["Sheaffer Sentinel preto",25.80],["Sheaffer VFM cinza mate",27.80],["Sheaffer VFM cromado escovado",27.90]]},
+ {t:"prod",brand:"Sheaffer · 100",name:"Sheaffer 100",sub:"Aço escovado",badge:"Clássico",img:"s100",w:1,
+  tag:"Corpo metálico escovado – o clássico de escritório.",en:"Brushed metal – the office classic",
+  chips:["Aço escovado","Detalhes cromados","Recarregável","Caixa oferta"],tools:"Escrita fluida · Linhas intemporais · Garantia Sheaffer",price:42.50},
+ {t:"fam",brand:"Sheaffer · VFM",name:"Coleção VFM",sub:"Valor · Forma · Função",img:"vfm",w:1,
+  items:[["VFM cinza mate",27.80],["VFM cromado escovado",27.90],["VFM cromado e dourado",35.70]]},
+ {t:"fam",brand:"Parker",name:"Parker",sub:"Esferográficas e tinteiros",img:"parker",w:1,
+  items:[["Parker Jotter",12.80],["Parker Jotter XL Monochrome Gold",37.99],["Parker IM preto mate / azul",70.95],["Tinteiro Parker azul 57 ml",8.50],["Tinteiro Parker preto 57 ml",8.50]]},
+ {t:"band",k1:"Ideias de prenda",k2:"Mais de 30 €",k3:"Para assinar momentos importantes.",
+  items:[["Sheaffer VFM cromado e dourado",35.70],["Sheaffer Sentinel Metallics",35.80],["Parker Jotter XL Monochrome Gold",37.99],["Sheaffer 100 aço escovado",42.50],["Parker IM preto mate / azul",70.95],["Sheaffer Legacy Coppertone",355.00]]}
+];
+
+/* ====================================================================== */
+const DUR={story:15000,anim:15000,prod:9000,fam:12000,band:11000,intro:7000,portugal:9000,navalhas:9000};
+const L=it=>it.map(([n,p])=>`<div class="row"><span class="n">${n}</span><span class="p">${fmt(p)}</span></div>`).join("");
+function photo(s){const im=IMG[s.img]||[];return `<div class="photo ${s.w?'w':''}">${s.badge?`<div class="badge">${s.badge}</div>`:""}<div class="mono">${(s.brand||'').split(' ')[0]}</div>${im.map((u,i)=>`<img data-src="${u}" alt="" class="${i?'':'on'}" onerror="this.remove();chk(this)">`).join("")}</div>`}
+function chk(){document.querySelectorAll('.photo').forEach(p=>{if(!p.querySelector('img'))p.classList.add('noimg')})}
+function html(s){
+ if(s.t==="intro")return `<div class="slide txt"><div class="k1">Parker · Sheaffer</div><div class="k2">Canetas</div><div class="k3">Escrever com estilo.</div><div class="k4">Write in style · Escribir con estilo</div></div>`;
+ if(s.t==="band"||s.t==="navalhas")return `<div class="slide txt"><div class="k1">${s.k1}</div><div class="k2">${s.k2}</div><div class="k3">${s.k3}</div><div class="list">${L(s.items)}</div></div>`;
+ if(s.t==="portugal")return `<div class="slide txt"><div class="k1">${s.k1}</div><div class="k2">${s.k2}</div><div class="flag"><i></i><i></i></div><div class="k3" style="margin-top:30px">${s.k3}</div><div class="k4">${s.k4}</div><div class="list" style="columns:1;max-width:900px">${L(s.items)}</div></div>`;
+ const head=`<div class="brand">${s.brand}</div><h1>${s.name}${s.sub?`<small>${s.sub}</small>`:""}</h1>`;
+ if(s.t==="story")return `<div class="slide story">${photo(s)}<div class="info"><div class="brand">${s.brand}</div><div class="year">${s.year}</div><h1>${s.name}</h1><div class="en">${s.en||""}</div><div class="facts">${s.facts.map(([i,t])=>`<div class="f"><i>${i}</i><span>${t}</span></div>`).join("")}</div></div></div>`;
+ if(s.t==="anim")return `<div class="slide anim">${photo(s)}<div class="info">${head}<div class="count" data-to="${s.n}">0</div><div class="tag">${s.tag}</div><div class="en">${s.en}</div><div class="tl">${(s.list||[]).map((t,i)=>`<div class="ti" style="animation-delay:${i*0.35}s">${t}</div>`).join("")}</div>${s.price?`<div class="price"><b>${fmt(s.price)}</b><span>PVP · IVA incluído</span></div>`:""}</div></div>`;
+ if(s.t==="fam")return `<div class="slide">${photo(s)}<div class="info">${head}<div class="list ${s.list||''}">${L(s.items)}</div><div class="en" style="margin-top:22px">PVP · IVA incluído</div></div></div>`;
+ return `<div class="slide">${photo(s)}<div class="info">${head}<div class="tag">${s.tag}</div><div class="en">${s.en}</div>
+  <div class="chips">${s.chips.map(c=>`<div class="chip">${c}</div>`).join("")}</div><div class="tools">${s.tools}</div>
+  <div class="price"><b>${fmt(s.price)}</b><span>PVP · IVA incluído</span></div></div></div>`;
+}
+document.getElementById('slides').innerHTML=SLIDES.map(html).join("");
+const S=[...document.querySelectorAll('.slide')];let cur=0,imgT,nextT;
+const bar=document.getElementById('bar');
+function lazy(c){S.forEach((sl,j)=>{const near=j===c||j===(c+1)%S.length;sl.querySelectorAll('.photo img').forEach(i=>{if(near){if(!i.getAttribute('src'))i.src=i.dataset.src}else if(i.getAttribute('src'))i.removeAttribute('src')})})}
+function show(n){const _p=cur;lazy((n+S.length)%S.length);S[cur].classList.remove('on');cur=(n+S.length)%S.length;S[cur].classList.add('on');
+ if(_p===S.length-1&&cur===0&&window.parent!==window)parent.postMessage('montra-fim','*');
+ const d=DUR[SLIDES[cur].t]||9000;bar.style.setProperty('--dur',d+'ms');bar.classList.remove('go');void bar.offsetWidth;bar.classList.add('go');
+ clearInterval(imgT);const im=[...S[cur].querySelectorAll('.photo img')];let k=0;im.forEach((x,i)=>x.classList.toggle('on',i===0));
+ const step=SLIDES[cur].t==='anim'?3400:d/im.length;if(im.length>1)imgT=setInterval(()=>{im[k].classList.remove('on');k=(k+1)%im.length;void im[k].offsetWidth;im[k].classList.add('on')},step);
+ S[cur].classList.remove('done');const c=S[cur].querySelector('.count');if(c){const to=+c.dataset.to;let v=0;c.textContent=0;const sl=S[cur];const ci=setInterval(()=>{v++;c.textContent=v;if(v>=to){clearInterval(ci);setTimeout(()=>sl.classList.add('done'),700)}},300)}
+ document.getElementById('cnt').textContent=(cur+1)+'/'+S.length;
+ clearTimeout(nextT);nextT=setTimeout(()=>show(cur+1),d);}
+function go(d){show(cur+d)}
+function fit(){const st=document.getElementById('stage');const s=Math.min(innerWidth/st.offsetWidth,innerHeight/st.offsetHeight);st.style.transform=`translate(-50%,-50%) scale(${s})`}
+function setO(o){document.body.classList.remove('land','port');document.body.classList.add(o);try{localStorage.setItem('o',o)}catch(e){}fit()}
+try{const o=localStorage.getItem('o');if(o)setO(o);if(new URLSearchParams(location.search).get('v')==='1')setO('port')}catch(e){}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('edit');if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+addEventListener('click',()=>document.body.classList.toggle('edit'));
+fit();show(0);
+/* troca a posição do rodapé de X em X minutos (?ft=minutos para testar) */
+let FOOT_MIN=10;try{const f=parseFloat(new URLSearchParams(location.search).get('ft'));if(f>0)FOOT_MIN=f}catch(e){}
+setInterval(()=>{const b=document.body;b.classList.add('fswap');
+ setTimeout(()=>{b.classList.toggle('ftop');setTimeout(()=>b.classList.remove('fswap'),100)},800)},FOOT_MIN*60000);
+/* recarrega a página 1x por dia às 6h para apanhar preços novos */
+setInterval(()=>{const d=new Date();if(d.getHours()===6&&d.getMinutes()===0)location.reload()},60000);
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>

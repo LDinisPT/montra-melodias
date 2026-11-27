@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lite · Montra Melodias do Mar</title>
+<style>
+html,body{margin:0;height:100%;background:#3d070b;overflow:hidden;cursor:none}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 1.5s ease;background:#3d070b}
+iframe.on{opacity:1}
+</style>
+</head>
+<body>
+<iframe id="a" class="on"></iframe><iframe id="b"></iframe>
+<script>
+/* =====================================================================
+   LEITOR DA MONTRA — é esta página que o Fire TV abre.
+   Passa cada montra até ao fim o nº de "voltas" indicado e depois
+   muda para a seguinte. Para acrescentar uma montra nova, basta
+   juntar uma linha à lista.
+   ===================================================================== */
+const PLAYLIST=[
+  {ficheiro:"montra-lite.html",         voltas:1},   // canivetes (~8 min por volta)
+  {ficheiro:"montra-canetas-lite.html", voltas:1}    // canetas  (~3 min por volta)
+];
+const MAX_MIN=20;   // segurança: se uma montra não avisar que acabou, muda ao fim de 20 min
+
+const q=new URLSearchParams(location.search);const extra=q.get('v')==='1'?'?v=1':'';
+let i=0,voltas=0,front=document.getElementById('a'),back=document.getElementById('b'),guard;
+function load(frame,idx){frame.src=PLAYLIST[idx].ficheiro+extra}
+function next(){
+  voltas=0;i=(i+1)%PLAYLIST.length;
+  if(PLAYLIST.length===1){front.contentWindow.location.reload();return armGuard()}
+  load(back,i);
+  back.onload=()=>{back.classList.add('on');front.classList.remove('on');
+    const t=front;front=back;back=t;setTimeout(()=>{back.src='about:blank'},2000);armGuard()};
+}
+function armGuard(){clearTimeout(guard);guard=setTimeout(next,MAX_MIN*60000)}
+addEventListener('message',e=>{
+  if(e.data!=='montra-fim'||e.source!==front.contentWindow)return;
+  voltas++; if(voltas>=PLAYLIST[i].voltas)next(); else armGuard();
+});
+load(front,0);armGuard();
+/* recarrega tudo uma vez por dia às 6h (apanha preços e montras novas) */
+setInterval(()=>{const d=new Date();if(d.getHours()===6&&d.getMinutes()===0)location.reload()},60000);
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>
