@@ -21,13 +21,15 @@ iframe.on{opacity:1}
    ===================================================================== */
 const PLAYLIST=[
   {ficheiro:"montra-lite.html",         voltas:1},   // canivetes (~8 min por volta)
-  {ficheiro:"montra-canetas-lite.html", voltas:1}    // canetas  (~3 min por volta)
+  {ficheiro:"natal.html?o=A",      voltas:1},   // Natal: boneco de neve e rena (25 s)
+  {ficheiro:"montra-canetas-lite.html", voltas:1},   // canetas  (~3 min por volta)
+  {ficheiro:"natal.html?o=B",      voltas:1}    // Natal: trenó e Pai Natal (25 s)
 ];
 const MAX_MIN=20;   // segurança: se uma montra não avisar que acabou, muda ao fim de 20 min
 
 const q=new URLSearchParams(location.search);const extra=q.get('v')==='1'?'?v=1':'';
 let i=0,voltas=0,front=document.getElementById('a'),back=document.getElementById('b'),guard;
-function load(frame,idx){frame.src=PLAYLIST[idx].ficheiro+extra}
+function load(frame,idx){const f=PLAYLIST[idx].ficheiro;frame.src=f+(extra?(f.includes('?')?'&v=1':'?v=1'):'')}
 function next(){
   voltas=0;i=(i+1)%PLAYLIST.length;
   if(PLAYLIST.length===1){front.contentWindow.location.reload();return armGuard()}
