@@ -1,0 +1,23 @@
+name: imagens-video
+on:
+  push:
+    paths: ['video/lista.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar imagens
+        run: |
+          mkdir -p video/img
+          while read -r nome url; do
+            [ -z "$nome" ] && continue
+            curl -sL --max-time 60 -A "Mozilla/5.0" -o "video/img/$nome.jpg" "$url" && echo "ok $nome $(stat -c%s video/img/$nome.jpg)"
+          done < video/lista.txt
+      - name: Guardar
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add video/img && git commit -m "imagens para o video" && git push || echo nada
