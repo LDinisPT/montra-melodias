@@ -22,3 +22,14 @@ deluxe1 https://imageengine.victorinox.com/transform/d1a9fb8c-21cd-466a-b049-dfd
 colors0 https://imageengine.victorinox.com/transform/50fde2bf-2949-4c03-9e78-5054fd428a38/SAK_0-6223-51_S1?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A1200%2Cheight%3A1000&quality=95
 colors1 https://imageengine.victorinox.com/transform/1bf7fc41-8689-40d4-8230-8346b34c0432/SAK_0-6223-8_S1?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A1200%2Cheight%3A1000&quality=95
 colors2 https://imageengine.victorinox.com/transform/1dcc2259-be46-45ca-8639-f4d9ba481f7b/SAK_0-6223-3_S1?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A1200%2Cheight%3A1000&quality=95
+pk_jotterxl https://s7d1.scene7.com/is/image/NewellBrands/2122754_jtr_imggb_20?wid=1200
+pk_jotter https://s7d1.scene7.com/is/image/NewellBrands/2075999_jttr_imgps_20_v1?wid=1200
+pk_jotter2 https://s7d1.scene7.com/is/image/NewellBrands/1953170_jttr_imgps_20_v2?wid=1200
+pk_im https://s7d1.scene7.com/is/image/NewellBrands/2213843_im_imgps_20?wid=1200
+sh_sentinel1 https://cdn.shopify.com/s/files/1/0657/7923/7091/files/E233051_1.jpg?width=1200
+sh_sentinel2 https://cdn.shopify.com/s/files/1/0657/7923/7091/files/E233351_1.jpg?width=1200
+sh_sentinel3 https://cdn.shopify.com/s/files/1/0657/7923/7091/files/E233551_1.jpg?width=1200
+sh_vfm9422 https://sheaffer.com/cdn/shop/products/E2942251.jpg?width=1200
+sh_vfm1 https://sheaffer.com/cdn/shop/files/E2940951_1_0faa822b-ba98-45ec-82ca-2f78b10c2182.jpg?width=1200
+sh_vfm2 https://sheaffer.com/cdn/shop/files/E2942651_1.jpg?width=1200
+sh_s100 https://cdn.shopify.com/s/files/1/0657/7923/7091/products/E1930651.jpg?width=1200
